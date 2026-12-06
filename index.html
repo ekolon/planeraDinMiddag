@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planera din middag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Meddon&family=Ms+Madi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<main>
+  <div></div>
+  <div class="content">
+    <h1>Matplanerare</h1>
+    <div class="tabs" role="tablist" aria-label="Vy">
+      <button type="button" role="tab" id="tab-suggest" data-tab="suggest" aria-controls="panel-suggest">Förslag</button>
+      <button type="button" role="tab" id="tab-week" data-tab="week" aria-controls="panel-week">Veckans mat</button>
+    </div>
+
+    <div id="panel-suggest" role="tabpanel" aria-labelledby="tab-suggest">
+
+      <section class="pantry">
+        <h2>Mitt skafferi</h2>
+        <div class="pantry-row">
+          <input id="pantryInput" type="text" list="ingredientNames" placeholder="t.ex. mjölk, ris, lök" autocomplete="off">
+          <button type="button" id="pantryAdd">Lägg till</button>
+        </div>
+        <datalist id="ingredientNames"></datalist>
+        <div class="chips" id="pantryList"></div>
+      </section>
+      <br>
+
+      <form id="f">
+        <label>Sök ingrediens(er) (separeras med ',')
+          <input id="search" type="search" list="ingredientNames" placeholder="t.ex. kyckling" autocomplete="off">
+        </label>
+
+        <label>Typ av protein
+          <select id="protein">
+            <option value="">Alla</option>
+            <option value="fisk">Fisk</option>
+            <option value="kott">Kött</option>
+            <option value="fagel">Fågel</option>
+          </select>
+        </label>
+
+        <label>Budget (kr)
+          <input id="budget" type="number" min="0" value="800" title="0 = ingen gräns">
+        </label>
+
+        <label>Portioner
+          <input id="total" type="number" min="1" value="8">
+        </label>
+
+        <label class="chk">
+          <input id="quick" type="checkbox"> Snabba recept (under 30 min)
+        </label>
+        <br>
+        <button type="submit">Föreslå måltider</button>
+      </form>
+
+      <label>Sortera recept
+        <select id="sort">
+          <option value="relevance">Relevans</option>
+          <option value="pantry">Mitt skafferi</option>
+        </select>
+      </label>
+
+      <div id="out"></div>
+
+      <section id="favSection" hidden>
+        <h2>Favoriter</h2>
+        <div id="favs"></div>
+      </section>
+    </div>
+
+    <div id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+      <section class="week">
+        <h2>Veckans mat</h2>
+        <button type="button" id="weekGen">Generera min mat för en vecka</button>
+        <div id="weekOut"></div>
+      </section>
+    </div>
+
+  </div>
+  <div></div>
+</main>
+<footer>
+  <p>Dedikerat till mamma ❤️ || Upphovsrättigheter: ICA </p>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
